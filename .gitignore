@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded images
+app/static/uploads/*
+app/uploads/*
+
+# Dataset
+dataset/
+
+# TensorFlow / Keras temporary files
+*.tmp
+*.log
+
+# Windows
+Thumbs.db
+.DS_Store
+
+# Environment/secrets
+.env

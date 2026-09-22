@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Face Detector</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0a0a0f,
+                    #13141a
+                );
+
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .container {
+
+            width: 100%;
+            max-width: 650px;
+
+            background: #181920;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+
+            text-align: center;
+
+            margin-top: 0;
+
+            color: #00e5ff;
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #aaa;
+
+            margin-bottom: 30px;
+        }
+
+        .upload-box {
+
+            border: 2px dashed #00e5ff;
+
+            border-radius: 15px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+
+            width: 100%;
+
+            margin: 20px 0;
+
+            color: white;
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #00e5ff;
+
+            color: #000;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+
+            opacity: 0.85;
+        }
+
+        .result {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            background: #101116;
+
+            text-align: center;
+        }
+
+        .result h2 {
+
+            color: #00e5ff;
+
+            margin-top: 0;
+        }
+
+        .prediction {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin: 15px 0;
+        }
+
+        .confidence {
+
+            font-size: 20px;
+
+            color: #aaa;
+        }
+
+        .preview {
+
+            width: 100%;
+
+            max-height: 350px;
+
+            object-fit: contain;
+
+            border-radius: 12px;
+
+            margin-top: 20px;
+        }
+
+        .error {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #421b1b;
+
+            color: #ff7777;
+
+            border-radius: 10px;
+
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Face Detector</h1>
+
+    <p class="subtitle">
+        Detect whether a face is Real or AI Generated
+    </p>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <div class="upload-box">
+
+            <p>
+                Select a face image
+            </p>
+
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                required
+            >
+
+            <button type="submit">
+                Analyze Image
+            </button>
+
+        </div>
+
+    </form>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    {% if result %}
+
+        <div class="result">
+
+            <h2>AI Analysis Result</h2>
+
+            <div class="prediction">
+                {{ result|upper }}
+            </div>
+
+            <div class="confidence">
+                Confidence: {{ confidence }}%
+            </div>
+
+            {% if image_url %}
+
+                <img
+                    src="{{ image_url }}"
+                    class="preview"
+                    alt="Uploaded face"
+                >
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
